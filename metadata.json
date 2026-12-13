@@ -1,0 +1,6 @@
+{
+  "name": "장효주 포트폴리오 | Humanities & Culture Archive",
+  "description": "인문학과 문화산업, 기록과 데이터 탐색을 아우르는 빈티지 에디토리얼 무드의 개인 포트폴리오 웹페이지",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

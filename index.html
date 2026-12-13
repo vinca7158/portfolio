@@ -1,0 +1,3077 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>장효주 포트폴리오 | Humanities &amp; Culture Archive</title>
+  <meta name="description" content="인문학과 문화산업, 기록과 데이터 탐색을 아우르는 빈티지 에디토리얼 무드의 개인 포트폴리오 웹페이지" />
+  <meta property="og:title" content="장효주 포트폴리오 | Humanities &amp; Culture Archive" />
+  <meta property="og:description" content="인문학과 문화산업, 기록과 데이터 탐색을 아우르는 빈티지 에디토리얼 무드의 개인 포트폴리오 웹페이지" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts (외부 CDN: 오프라인 환경에서도 시스템 서체로 안전하게 폴백됩니다) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ======================================================================
+       디자인 토큰 & 빈티지 에디토리얼/스크랩북 팔레트
+       ====================================================================== */
+    :root {
+      --desk-bg: #6979a6;
+      --desk-bg-deep: #55648f;
+      --charcoal: #1f2127;
+      --charcoal-soft: #292c34;
+      --paper: #f7f4ee;
+      --paper-bright: #fcfbf8;
+      --paper-tint: #efeae0;
+      --ink: #1d2028;
+      --ink-muted: #4f5666;
+      --ink-subtle: #687082;
+      --accent-indigo: #2e4a82;
+      --accent-indigo-hover: #213764;
+      --accent-silver: #eae7df;
+      --hairline: rgba(29, 32, 40, 0.12);
+      --hairline-strong: rgba(29, 32, 40, 0.22);
+      --tape-bg: rgba(235, 228, 210, 0.78);
+      --shadow-paper: 0 18px 42px -18px rgba(17, 21, 34, 0.42), 0 4px 12px -4px rgba(17, 21, 34, 0.18);
+      --shadow-card: 0 10px 26px -14px rgba(17, 21, 34, 0.28);
+
+      --font-script: "Pinyon Script", "Cormorant Garamond", cursive;
+      --font-serif-en: "Cormorant Garamond", "Gowun Batang", Georgia, serif;
+      --font-serif-kr: "Gowun Batang", "Cormorant Garamond", serif;
+      --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      background-color: var(--desk-bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 84% 78%, rgba(24, 30, 52, 0.28) 0%, transparent 52%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ======================================================================
+       상단 내비게이션 바 (3-Zone Header, 15% 모바일 높이 제한 준수)
+       ====================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 244, 238, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .home-btn {
+      font-family: var(--font-serif-en);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 0.3rem 0.2rem;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .home-btn:hover {
+      color: var(--accent-indigo);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 0.35rem 0.15rem;
+      display: inline-flex;
+      align-items: center;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 2px;
+      background: var(--accent-indigo);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .nav-link[aria-current="page"] {
+      color: var(--accent-indigo);
+      font-weight: 700;
+    }
+
+    .nav-link[aria-current="page"]::after {
+      transform: scaleX(1);
+    }
+
+    /* ======================================================================
+       메인 컨테이너 & 뷰 전환
+       ====================================================================== */
+    .main-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeSlideIn 220ms var(--ease-out);
+    }
+
+    .view-panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view-panel {
+        animation: none;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ======================================================================
+       [뷰 1] 자기소개: 1) 차콜 봉투 마스트헤드
+       ====================================================================== */
+    .envelope-hero {
+      position: relative;
+      background: linear-gradient(155deg, #272930 0%, #1d1f25 58%, #16181d 100%);
+      color: var(--accent-silver);
+      border-radius: 4px;
+      padding: clamp(2.4rem, 5vw, 4.2rem) clamp(1.5rem, 4vw, 3.2rem) clamp(1.8rem, 3.5vw, 2.6rem);
+      box-shadow: var(--shadow-paper);
+      overflow: hidden;
+      margin-bottom: 3rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .envelope-seams {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+
+    .envelope-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .envelope-top-label {
+      font-family: var(--font-serif-en);
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      color: rgba(234, 231, 223, 0.78);
+      margin-bottom: 0.6rem;
+    }
+
+    .envelope-title-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.8rem, 3vw, 2.5rem);
+      margin: 0.4rem 0 0.8rem;
+    }
+
+    .envelope-side-note {
+      font-family: var(--font-serif-en);
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      color: rgba(234, 231, 223, 0.78);
+      white-space: nowrap;
+    }
+
+    .envelope-script {
+      margin: 0;
+      font-family: var(--font-script);
+      font-size: clamp(3.8rem, 9vw, 6.8rem);
+      line-height: 0.96;
+      font-weight: 400;
+      color: #f3f0e8;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+      text-wrap: balance;
+    }
+
+    .envelope-subtitle {
+      margin: 0.35rem 0 1.4rem;
+      font-family: var(--font-serif-kr);
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: rgba(243, 240, 232, 0.9);
+      letter-spacing: 0.01em;
+      max-width: 44ch;
+    }
+
+    .envelope-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-ivory {
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.58rem 1.25rem;
+      min-height: 42px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .btn-ivory:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-light {
+      background: transparent;
+      color: var(--accent-silver);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.58rem 1.2rem;
+      min-height: 42px;
+      border-radius: 3px;
+      border: 1px solid rgba(234, 231, 223, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(234, 231, 223, 0.7);
+    }
+
+    .envelope-footer-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: rgba(234, 231, 223, 0.72);
+    }
+
+    /* ======================================================================
+       [뷰 1] 자기소개: 2) 코튼 페이퍼 노트 & 클립 폴라로이드
+       ====================================================================== */
+    .scrapbook-note-wrap {
+      position: relative;
+      margin-bottom: 3.2rem;
+    }
+
+    .doily-ornament {
+      position: absolute;
+      right: -24px;
+      top: -28px;
+      width: 240px;
+      height: 240px;
+      pointer-events: none;
+      opacity: 0.48;
+      z-index: 0;
+    }
+
+    .ribbon-strip {
+      position: absolute;
+      left: -18px;
+      bottom: 24px;
+      width: 180px;
+      height: 18px;
+      background: linear-gradient(90deg, rgba(46, 74, 130, 0.85), rgba(75, 107, 173, 0.75));
+      transform: rotate(-6deg);
+      box-shadow: 0 4px 10px rgba(17, 21, 34, 0.25);
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 2px;
+    }
+
+    .about-paper-sheet {
+      position: relative;
+      z-index: 1;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(29, 32, 40, 0.035) 1px, transparent 0);
+      background-size: 20px 20px;
+      padding: clamp(1.8rem, 4vw, 3.2rem);
+      border-radius: 3px;
+      box-shadow: var(--shadow-paper);
+      border: 1px solid rgba(29, 32, 40, 0.08);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+      gap: clamp(1.8rem, 4vw, 3rem);
+      align-items: center;
+    }
+
+    .about-script-heading {
+      margin: 0 0 0.2rem;
+      font-family: var(--font-script);
+      font-size: clamp(3rem, 5.5vw, 4.4rem);
+      line-height: 1.05;
+      color: var(--accent-indigo);
+      font-weight: 400;
+    }
+
+    .about-kicker {
+      margin: 0 0 1.25rem;
+      font-family: var(--font-serif-kr);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .about-paragraphs p {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif-kr);
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: var(--ink);
+      max-width: 60ch;
+    }
+
+    .about-signoff {
+      margin-top: 1.2rem;
+      font-family: var(--font-serif-en);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-indigo);
+    }
+
+    /* 폴라로이드 카드 + 금속 페이퍼클립 */
+    .polaroid-column {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      max-width: 290px;
+      background: var(--paper-bright);
+      padding: 0.95rem 0.95rem 2.2rem;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
+      transform: rotate(2deg);
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) translateY(-2px);
+    }
+
+    .paperclip-svg {
+      position: absolute;
+      top: -18px;
+      right: 22px;
+      width: 34px;
+      height: 62px;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+    }
+
+    .polaroid-media {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #dce3f2;
+      overflow: hidden;
+      border: 1px solid rgba(29, 32, 40, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .polaroid-caption {
+      margin: 0.85rem 0 0;
+      text-align: center;
+      font-family: var(--font-serif-en);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    /* ======================================================================
+       [뷰 1] 자기소개: 3) 오픈 투페이지 노트북 스프레드 (역량 · 이력 · 연락처)
+       ====================================================================== */
+    .notebook-spread {
+      position: relative;
+      background: var(--paper-bright);
+      border-radius: 4px;
+      box-shadow: var(--shadow-paper);
+      border: 1px solid rgba(29, 32, 40, 0.12);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .notebook-spread::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(29, 32, 40, 0.06) 45%,
+        rgba(29, 32, 40, 0.13) 50%,
+        rgba(29, 32, 40, 0.06) 55%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .notebook-page {
+      padding: clamp(1.6rem, 3.5vw, 2.8rem);
+      position: relative;
+    }
+
+    .notebook-page-left {
+      background: linear-gradient(90deg, var(--paper-bright) 92%, #f1ede4 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .notebook-page-right {
+      background: linear-gradient(270deg, var(--paper-bright) 92%, #f1ede4 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 영수증/타자기 명세서 + 증명사진 클립 */
+    .receipt-area {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 132px;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .receipt-slip {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      padding: 1.15rem 1rem;
+      border: 1px dashed var(--hairline-strong);
+    }
+
+    .receipt-brand {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.15rem;
+    }
+
+    .receipt-handle {
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .receipt-divider {
+      border: 0;
+      border-top: 1px dashed var(--hairline-strong);
+      margin: 0.7rem 0;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .receipt-row span:first-child {
+      color: var(--ink-muted);
+    }
+
+    .receipt-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .receipt-list li {
+      margin-bottom: 0.18rem;
+    }
+
+    .id-photo-card {
+      position: relative;
+      background: #ffffff;
+      padding: 0.45rem;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
+      transform: rotate(-1.5deg);
+    }
+
+    .id-photo-card .paperclip-svg {
+      left: 10px;
+      right: auto;
+      top: -16px;
+      width: 26px;
+      height: 48px;
+    }
+
+    .id-photo-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #dce3f2;
+      overflow: hidden;
+    }
+
+    .id-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 우표 테두리 명함 카드 (연락 방법) */
+    .calling-card {
+      position: relative;
+      background: #f2f5fa;
+      padding: 1.45rem 1.4rem;
+      border: 2px dashed rgba(46, 74, 130, 0.35);
+      box-shadow: 0 6px 18px -10px rgba(29, 32, 40, 0.25);
+    }
+
+    .calling-card-header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .calling-card-kicker {
+      font-family: var(--font-serif-en);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .calling-card-name {
+      margin: 0.15rem 0 0;
+      font-family: var(--font-script);
+      font-size: 2.35rem;
+      line-height: 1.05;
+      color: var(--accent-indigo);
+      font-weight: 400;
+    }
+
+    .contact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px dotted rgba(29, 32, 40, 0.2);
+      font-size: 0.85rem;
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-label {
+      font-family: var(--font-serif-en);
+      font-weight: 600;
+      color: var(--ink-muted);
+      min-width: 72px;
+      flex-shrink: 0;
+    }
+
+    .contact-value-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+      justify-content: flex-end;
+      flex: 1;
+    }
+
+    .contact-link {
+      color: var(--ink);
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .contact-link:hover {
+      color: var(--accent-indigo);
+      border-bottom-color: var(--accent-indigo);
+    }
+
+    .copy-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-indigo);
+      padding: 0.25rem 0.55rem;
+      min-height: 30px;
+      border-radius: 3px;
+      border: 1px solid rgba(46, 74, 130, 0.35);
+      background: #ffffff;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .copy-btn.is-copied {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      border-color: var(--accent-indigo);
+    }
+
+    .calling-card-note {
+      margin: 0.9rem 0 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .notebook-footer-stamp {
+      margin-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 노트북 오른쪽 페이지: 번호 매긴 섹션 (1)~(5) */
+    .notebook-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .nb-section {
+      text-align: center;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nb-section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .nb-heading {
+      margin: 0 0 0.45rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .nb-script {
+      font-family: var(--font-script);
+      font-size: 2.25rem;
+      line-height: 1;
+      color: var(--accent-indigo);
+      font-weight: 400;
+    }
+
+    .nb-index {
+      font-family: var(--font-serif-en);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .nb-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--font-serif-kr);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .nb-list li {
+      margin-bottom: 0.22rem;
+    }
+
+    .page-turn-bar {
+      margin-top: 1.6rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .text-action-btn {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-indigo);
+      padding: 0.4rem 0.2rem;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 160ms var(--ease-out);
+    }
+
+    .text-action-btn:hover {
+      border-bottom-color: var(--accent-indigo);
+    }
+
+    /* ======================================================================
+       공통 섹션 에디토리얼 시트 (프로젝트 & 데이터 탐색)
+       ====================================================================== */
+    .editorial-sheet {
+      background: var(--paper);
+      border-radius: 4px;
+      padding: clamp(1.5rem, 3.5vw, 2.8rem);
+      box-shadow: var(--shadow-paper);
+      border: 1px solid rgba(29, 32, 40, 0.1);
+    }
+
+    .sheet-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.2rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.8rem;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .sheet-kicker {
+      font-family: var(--font-serif-en);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .sheet-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .sheet-script {
+      margin: 0;
+      font-family: var(--font-script);
+      font-size: clamp(2.8rem, 5vw, 3.8rem);
+      line-height: 0.95;
+      color: var(--accent-indigo);
+      font-weight: 400;
+    }
+
+    .sheet-title-ko {
+      margin: 0;
+      font-family: var(--font-serif-kr);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sheet-desc {
+      margin: 0.45rem 0 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    /* 필터 바 (버튼 기반 필터, 정적 메타데이터는 알약 배지 금지) */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: var(--paper-tint);
+      padding: 0.28rem;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+    }
+
+    .filter-tab {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 0.42rem 0.85rem;
+      min-height: 36px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+    }
+
+    .filter-tab.is-active {
+      background: var(--paper-bright);
+      color: var(--accent-indigo);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(29, 32, 40, 0.12);
+    }
+
+    .search-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      max-width: 340px;
+      min-width: 210px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--ink-subtle);
+      pointer-events: none;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 0.5rem 0.8rem 0.5rem 2.2rem;
+      min-height: 40px;
+      background: var(--paper-bright);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 3px;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent-indigo);
+    }
+
+    .select-input {
+      padding: 0.48rem 0.75rem;
+      min-height: 40px;
+      background: var(--paper-bright);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 3px;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    /* ======================================================================
+       [뷰 2] 프로젝트 그리드 & 스크랩북 노트 카드
+       ====================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      position: relative;
+      background: var(--paper-bright);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      padding: 1.45rem 1.35rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+      border-color: rgba(46, 74, 130, 0.35);
+    }
+
+    .project-card.is-featured {
+      grid-column: span 2;
+    }
+
+    .masking-tape {
+      position: absolute;
+      top: -9px;
+      left: 1.25rem;
+      width: 72px;
+      height: 18px;
+      background: var(--tape-bg);
+      border-left: 1px dashed rgba(29, 32, 40, 0.14);
+      border-right: 1px dashed rgba(29, 32, 40, 0.14);
+      transform: rotate(-2deg);
+      pointer-events: none;
+    }
+
+    .card-meta-line {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card-title {
+      margin: 0.4rem 0 0.5rem;
+      font-family: var(--font-serif-kr);
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .project-card.is-featured .card-title {
+      font-size: 1.38rem;
+    }
+
+    .card-summary {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .card-keywords {
+      font-size: 0.78rem;
+      color: var(--accent-indigo);
+      font-weight: 500;
+    }
+
+    .card-footer {
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .card-role {
+      color: var(--ink-muted);
+    }
+
+    .card-cta {
+      font-weight: 600;
+      color: var(--accent-indigo);
+      white-space: nowrap;
+    }
+
+    /* ======================================================================
+       [뷰 3] 데이터 탐색 (지표 스트립 · 키워드 관계도 SVG · 타임라인 · 인덱스 목록)
+       ====================================================================== */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding: 1.15rem 1.25rem;
+      background: var(--paper-bright);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+    }
+
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-serif-en);
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .explorer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .active-filter-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1.25rem;
+      background: #edf1f8;
+      border: 1px solid rgba(46, 74, 130, 0.25);
+      border-radius: 3px;
+      font-size: 0.86rem;
+    }
+
+    .active-filter-banner.is-visible {
+      display: flex;
+    }
+
+    .explorer-stage {
+      background: var(--paper-bright);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .stage-hint {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .constellation-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .constellation-svg {
+      width: 100%;
+      height: auto;
+      min-height: 300px;
+      max-height: 410px;
+      display: block;
+    }
+
+    .graph-node {
+      cursor: pointer;
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    .graph-node circle {
+      transition: transform 180ms var(--ease-out), fill 180ms var(--ease-out), stroke 180ms var(--ease-out);
+    }
+
+    .graph-node:hover circle {
+      stroke: var(--accent-indigo);
+      stroke-width: 2.5px;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .timeline-year-group {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .timeline-year-group:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .timeline-year-label {
+      font-family: var(--font-serif-en);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent-indigo);
+      line-height: 1.2;
+    }
+
+    .timeline-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .timeline-entry-btn {
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .timeline-entry-btn:hover {
+      border-color: var(--accent-indigo);
+      transform: translateX(3px);
+    }
+
+    /* 아카이브 인덱스 목록 */
+    .archive-ledger-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .archive-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .archive-row {
+      background: var(--paper-bright);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      text-align: left;
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .archive-row:hover {
+      border-color: rgba(46, 74, 130, 0.4);
+      box-shadow: var(--shadow-card);
+    }
+
+    .archive-row-title {
+      margin: 0.25rem 0 0.35rem;
+      font-family: var(--font-serif-kr);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .archive-row-summary {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--paper-bright);
+      border: 1px dashed var(--hairline-strong);
+      border-radius: 3px;
+      color: var(--ink-muted);
+    }
+
+    .btn-outline {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-indigo);
+      padding: 0.45rem 0.95rem;
+      min-height: 38px;
+      border-radius: 3px;
+      border: 1px solid rgba(46, 74, 130, 0.38);
+      background: var(--paper-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    /* ======================================================================
+       상세 보기 모달
+       ====================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(18, 21, 30, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-paper {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--paper-bright);
+      border-radius: 4px;
+      padding: clamp(1.6rem, 3.5vw, 2.5rem);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--hairline-strong);
+      animation: fadeSlideIn 180ms var(--ease-out);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 3px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      transition: background-color 160ms var(--ease-out);
+    }
+
+    .modal-close-btn:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .modal-title {
+      margin: 0.45rem 2.8rem 0.65rem 0;
+      font-family: var(--font-serif-kr);
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .modal-section {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .modal-section-label {
+      margin: 0 0 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-indigo);
+      letter-spacing: 0.03em;
+    }
+
+    .modal-bullets {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .modal-keyword-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .keyword-jump-btn {
+      font-size: 0.8rem;
+      color: var(--accent-indigo);
+      padding: 0.3rem 0.65rem;
+      min-height: 32px;
+      border: 1px solid rgba(46, 74, 130, 0.3);
+      border-radius: 3px;
+      background: #f4f7fc;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .keyword-jump-btn:hover {
+      background: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    /* ======================================================================
+       푸터 (단정한 콜로폰)
+       ====================================================================== */
+    .site-footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem 2.5rem;
+      color: rgba(247, 244, 238, 0.88);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: rgba(247, 244, 238, 0.92);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: 0.25rem 0;
+    }
+
+    .footer-link:hover {
+      border-bottom-color: #ffffff;
+    }
+
+    /* ======================================================================
+       반응형 브레이크포인트 (태블릿 & 모바일)
+       ====================================================================== */
+    @media (max-width: 900px) {
+      .about-paper-sheet {
+        grid-template-columns: 1fr;
+      }
+
+      .notebook-spread {
+        grid-template-columns: 1fr;
+      }
+
+      .notebook-spread::before {
+        display: none;
+      }
+
+      .notebook-page-left {
+        border-bottom: 1px solid var(--hairline-strong);
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-card.is-featured {
+        grid-column: span 2;
+      }
+
+      .metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .archive-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .header-inner {
+        padding: 0.55rem 0.9rem;
+        gap: 0.65rem;
+      }
+
+      .home-btn {
+        font-size: 1.05rem;
+      }
+
+      .main-nav {
+        gap: 0.85rem;
+      }
+
+      .nav-link {
+        font-size: 0.86rem;
+      }
+
+      .main-container {
+        padding: 1.25rem 0.85rem 3rem;
+      }
+
+      .envelope-side-note {
+        display: none;
+      }
+
+      .envelope-footer-meta {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.3rem;
+      }
+
+      .receipt-area {
+        grid-template-columns: 1fr;
+      }
+
+      .id-photo-card {
+        max-width: 150px;
+        margin: 0 auto;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.is-featured {
+        grid-column: span 1;
+      }
+
+      .timeline-year-group {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+      }
+
+      .doily-ornament {
+        width: 160px;
+        height: 160px;
+        right: -10px;
+        top: -16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 고정 내비게이션 헤더 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="homeButton" class="home-btn" aria-label="자기소개 첫 화면으로 이동">
+        HYOJU JANG
+      </button>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <button type="button" class="nav-link" data-tab="about" aria-current="page">자기소개</button>
+        <button type="button" class="nav-link" data-tab="projects">프로젝트</button>
+        <button type="button" class="nav-link" data-tab="explore">데이터 탐색</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ================================================================
+         [화면 1] 자기소개 (초기 진입 화면)
+         ================================================================ -->
+    <section id="view-about" class="view-panel is-active" aria-labelledby="about-heading">
+      <!-- 1. 차콜 봉투 마스트헤드 -->
+      <div class="envelope-hero">
+        <svg class="envelope-seams" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L500,235 L1000,0" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+          <path d="M0,420 L380,178" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
+          <path d="M1000,420 L620,178" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
+        </svg>
+        <div class="envelope-inner">
+          <div class="envelope-top-label" id="envBadge"></div>
+          <div class="envelope-title-row">
+            <span class="envelope-side-note" id="envLeftMarker"></span>
+            <h1 class="envelope-script" id="envTitle">Portfolio</h1>
+            <span class="envelope-side-note tabular-nums" id="envYear"></span>
+          </div>
+          <p class="envelope-subtitle" id="envSubtitle"></p>
+          <div class="envelope-actions">
+            <button type="button" class="btn-ivory" data-jump-tab="projects">
+              프로젝트 살펴보기
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="btn-ghost-light" id="scrollToContactBtn">
+              연락 방법 보기
+            </button>
+          </div>
+          <div class="envelope-footer-meta">
+            <span id="envFooterLeft"></span>
+            <span id="envFooterRight"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 코튼 페이퍼 자기소개 카드 + 클립 폴라로이드 -->
+      <div class="scrapbook-note-wrap">
+        <div class="ribbon-strip" aria-hidden="true"></div>
+        <!-- 레이스 도일리 SVG 모티프 -->
+        <svg class="doily-ornament" viewBox="0 0 200 200" aria-hidden="true">
+          <g fill="none" stroke="#fcfbf8" stroke-width="1.5">
+            <circle cx="100" cy="100" r="88" stroke-dasharray="4 4" />
+            <circle cx="100" cy="100" r="76" stroke-dasharray="2 5" />
+            <circle cx="100" cy="100" r="62" />
+            <circle cx="100" cy="100" r="44" stroke-dasharray="3 3" />
+            <path d="M100,8 C110,28 124,28 134,12 C140,34 156,36 168,24 C166,46 182,54 192,48 C182,68 194,82 198,94 C180,104 184,122 194,132 C176,138 174,156 182,168 C162,166 154,182 158,192 C138,184 124,194 114,198 C104,182 88,184 78,196 C72,178 54,176 42,184 C44,164 28,156 16,162 C24,142 12,126 6,116 C22,106 20,88 8,78 C26,72 28,54 20,42 C40,44 48,28 42,18 C62,26 76,14 86,8 Z" opacity="0.7" />
+          </g>
+        </svg>
+
+        <article class="about-paper-sheet">
+          <div>
+            <h2 id="about-heading" class="about-script-heading">About me</h2>
+            <p class="about-kicker" id="aboutKicker"></p>
+            <div class="about-paragraphs" id="aboutParagraphs"></div>
+            <div class="about-signoff" id="aboutSignoff"></div>
+          </div>
+
+          <div class="polaroid-column">
+            <figure class="polaroid-frame">
+              <svg class="paperclip-svg" viewBox="0 0 36 64" aria-hidden="true">
+                <path d="M11 54 L11 16 C11 8 24 8 24 16 L24 46 C24 52 15 52 15 46 L15 20" fill="none" stroke="#8f97a6" stroke-width="3" stroke-linecap="round" />
+                <path d="M11 54 L11 16 C11 8 24 8 24 16 L24 46 C24 52 15 52 15 46 L15 20" fill="none" stroke="#d5dbe5" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+              <div class="polaroid-media" id="polaroidMediaBox"></div>
+              <figcaption class="polaroid-caption" id="polaroidCaption"></figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3. 오픈 노트북 2페이지 스프레드 (역량·이력 & 연락처 명함) -->
+      <div class="notebook-spread">
+        <!-- 왼쪽 페이지: 영수증 프로필 명세서 + 우표 명함(연락처) -->
+        <div class="notebook-page notebook-page-left">
+          <div class="receipt-area">
+            <div class="receipt-slip" id="receiptSlip"></div>
+            <div class="id-photo-card">
+              <svg class="paperclip-svg" viewBox="0 0 36 64" aria-hidden="true">
+                <path d="M11 54 L11 16 C11 8 24 8 24 16 L24 46 C24 52 15 52 15 46 L15 20" fill="none" stroke="#8f97a6" stroke-width="3" stroke-linecap="round" />
+                <path d="M11 54 L11 16 C11 8 24 8 24 16 L24 46 C24 52 15 52 15 46 L15 20" fill="none" stroke="#d5dbe5" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+              <div class="id-photo-box" id="idPhotoBox"></div>
+            </div>
+          </div>
+
+          <section id="contact-card-section" class="calling-card" aria-labelledby="contact-card-heading">
+            <div class="calling-card-header">
+              <div class="calling-card-kicker" id="contactGreeting"></div>
+              <h3 id="contact-card-heading" class="calling-card-name"></h3>
+            </div>
+            <ul class="contact-list" id="contactList"></ul>
+            <p class="calling-card-note" id="contactClosingNote"></p>
+          </section>
+
+          <div class="notebook-footer-stamp">
+            <span id="notebookStamp"></span>
+            <span class="tabular-nums">p. 1</span>
+          </div>
+        </div>
+
+        <!-- 오른쪽 페이지: 번호 매긴 섹션 (1)~(5) -->
+        <div class="notebook-page notebook-page-right">
+          <div class="notebook-sections" id="notebookSections"></div>
+
+          <div>
+            <div class="page-turn-bar">
+              <button type="button" class="text-action-btn" data-jump-tab="projects">
+                프로젝트 보드 보기 <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="text-action-btn" data-jump-tab="explore">
+                데이터 탐색 열기 <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="notebook-footer-stamp">
+              <span>CURATED ARCHIVE NOTES</span>
+              <span class="tabular-nums">p. 2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         [화면 2] 프로젝트 (아카이브 노트 & 상세 모달)
+         ================================================================ -->
+    <section id="view-projects" class="view-panel" aria-labelledby="projects-heading">
+      <div class="editorial-sheet">
+        <div class="sheet-header">
+          <div>
+            <div class="sheet-kicker">SELECTED WORKS &amp; FIELD NOTES</div>
+            <div class="sheet-title-wrap">
+              <h2 class="sheet-script">Projects</h2>
+              <span id="projects-heading" class="sheet-title-ko">프로젝트 기록</span>
+            </div>
+            <p class="sheet-desc">인문학, 문화 콘텐츠 기획, 디지털 아카이브, 그리고 동아리 활동 속에서 엮어낸 작업들을 카드로 정리했습니다. 카드를 클릭하면 상세 맥락과 인사이트를 확인할 수 있습니다.</p>
+          </div>
+          <div class="card-meta-line tabular-nums" id="projectCountLabel"></div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-tabs" id="projectFilterTabs" role="tablist" aria-label="프로젝트 분류 필터"></div>
+          <div class="search-group">
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="projectSearchInput" class="text-input" placeholder="제목, 역할, 키워드 검색..." aria-label="프로젝트 검색" />
+            </div>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         [화면 3] 데이터 탐색 (키워드 관계도 · 연표 타임라인 · 다차원 필터)
+         ================================================================ -->
+    <section id="view-explore" class="view-panel" aria-labelledby="explore-heading">
+      <div class="editorial-sheet">
+        <div class="sheet-header">
+          <div>
+            <div class="sheet-kicker">INTERACTIVE HUMANITIES &amp; PORTFOLIO INDEX</div>
+            <div class="sheet-title-wrap">
+              <h2 class="sheet-script">Data Explorer</h2>
+              <span id="explore-heading" class="sheet-title-ko">데이터 탐색</span>
+            </div>
+            <p class="sheet-desc">포트폴리오와 인문·독서·활동 기록을 키워드 관계도와 연표, 다중 필터로 입체적으로 탐색합니다. 키워드 노드를 누르면 연관된 기록들이 즉시 필터링됩니다.</p>
+          </div>
+        </div>
+
+        <!-- 요약 지표 스트립 -->
+        <div class="metrics-strip" id="exploreMetrics"></div>
+
+        <!-- 다각도 필터 바 -->
+        <div class="controls-bar">
+          <div class="filter-tabs" id="exploreCategoryTabs" role="tablist" aria-label="탐색 분류 필터"></div>
+          <div class="search-group" style="max-width: 460px;">
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="exploreSearchInput" class="text-input" placeholder="키워드, 작가, 주제 검색..." aria-label="아카이브 데이터 검색" />
+            </div>
+            <select id="exploreYearSelect" class="select-input" aria-label="연도 필터"></select>
+            <select id="exploreSortSelect" class="select-input" aria-label="정렬 방식">
+              <option value="year-desc">최신순</option>
+              <option value="title-asc">제목순</option>
+              <option value="keywords-desc">연결 키워드순</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 선택된 키워드 배너 -->
+        <div id="activeKeywordBanner" class="active-filter-banner" role="status">
+          <span id="activeKeywordText"></span>
+          <button type="button" id="clearExploreFiltersBtn" class="btn-outline">필터 초기화</button>
+        </div>
+
+        <!-- 인터랙티브 관계도 / 타임라인 스테이지 -->
+        <div class="explorer-stage">
+          <div class="stage-header">
+            <div class="filter-tabs" role="tablist" aria-label="탐색 뷰 전환">
+              <button type="button" class="filter-tab is-active" data-explorer-mode="graph">키워드 관계도</button>
+              <button type="button" class="filter-tab" data-explorer-mode="timeline">연표 타임라인</button>
+            </div>
+            <span class="stage-hint" id="explorerStageHint">노드를 클릭해 연관 기록을 필터링하세요</span>
+          </div>
+
+          <div id="explorerGraphView" class="constellation-wrap"></div>
+          <div id="explorerTimelineView" class="timeline-list" style="display: none;"></div>
+        </div>
+
+        <!-- 필터링된 데이터 인덱스 목록 -->
+        <div class="archive-ledger-header">
+          <strong id="exploreResultCount" class="tabular-nums"></strong>
+          <span>항목을 클릭하면 상세 노트가 열립니다</span>
+        </div>
+        <div id="exploreArchiveList" class="archive-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div id="footerCopyright"></div>
+    <div class="footer-links">
+      <button type="button" class="footer-link" data-jump-tab="about">자기소개</button>
+      <button type="button" class="footer-link" data-jump-tab="projects">프로젝트</button>
+      <button type="button" class="footer-link" data-jump-tab="explore">데이터 탐색</button>
+      <a id="footerLinkedinLink" class="footer-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <!-- 상세 보기 모달 -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-paper">
+      <div class="masking-tape" aria-hidden="true"></div>
+      <button type="button" id="modalCloseBtn" class="modal-close-btn" aria-label="상세 창 닫기">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ========================================================================
+    // === 여기서부터 포트폴리오 데이터를 수정하세요 (PORTFOLIO_DATA) ===
+    // ========================================================================
+    // 추후 프로젝트나 이력, 연락처, 사진을 추가·수정할 때 아래 객체만 편집하면 됩니다.
+    // 별도의 빌드 과정 없이 index.html 파일 하나만으로 바로 반영됩니다.
+    const PORTFOLIO_DATA = {
+      meta: {
+        siteTitle: "장효주 포트폴리오 | Humanities & Culture Archive",
+        homeBrand: "HYOJU JANG",
+        envelopeBadge: "( HUMANITIES — CULTURE — CONTENTS )",
+        envelopeTitle: "Portfolio",
+        envelopeSubtitle: "AI 기술과 문학을 융합하여 세상에 하나뿐인 문화 콘텐츠를 생산하는 인문학도",
+        envelopeFooterLeft: "DIGITAL HUMANITIES",
+        envelopeFooterRight: "HYOJU JANG's ARCHIVE",
+        copyright: "© 2025 Jang Hyo-ju. Crafted as a single-file editorial archive."
+      },
+
+      profile: {
+        nameKo: "장효주",
+        nameEn: "Jang Hyo-ju",
+        handle: "IG @llo3kr",
+        kicker: "영어영문학 · 인문사회디지털콘텐츠 전공",
+        introParagraphs: [
+          "안녕하세요. 영어영문학을 전공하고 인문사회디지털콘텐츠를 복수전공하고 있는 장효주입니다.",
+          "문학에서 얻은 삶의 지혜를 바탕으로 평범한 일상에 특별한 서사를 부여하고, 이를 디지털 인문학으로 기록하는 일에 관심을 가지고 있습니다.",
+          "생성형 AI와 하이퍼텍스트 위키 도구를 적극 활용하며, 인문학적 통찰이 담긴 문화 콘텐츠와 아카이브를 기획하고 싶습니다."
+        ],
+
+        // [이미지 교체 안내]
+        // 같은 폴더에 사진(예: "photo-polaroid.jpg")을 두거나 웹 이미지 주소를 입력하면 자동 적용됩니다.
+        // 비워두면("") 빈티지 에디토리얼 일러스트가 기본으로 표시됩니다.
+        polaroidPhotoUrl: "https://dh.aks.ac.kr/~kimseoyun/wiki/images/6/63/%EC%9E%A5%ED%9A%A8%EC%A3%BC_%EC%A6%9D%EB%AA%85%EC%82%AC%EC%A7%84.jpeg",
+        idPhotoUrl: "",
+
+        // 왼쪽 노트북 영수증 카드 항목
+        receiptMeta: [
+          { label: "NAME", value: "JANG HYO-JU (장효주)" },
+          { label: "MAJOR", value: "ENGLISH LIT. & CULTURE" },
+          { label: "COHORT", value: "2025 ENTRY" },
+          { label: "TRAIT", value: "INFP · STORYTELLER" }
+        ],
+        receiptFocus: [
+          "HUMANITIES & TEXT ARCHIVE",
+          "CULTURAL CONTENT PLANNING",
+          "ESSAY & LITERARY CRITIQUE",
+          "AI RESEARCH (CHATGPT)",
+          "MUSIC & VOLUNTEERING"
+        ],
+        receiptTools: [
+          { name: "CHATGPT WORKFLOW", level: "ACTIVE" },
+          { name: "MEDIAWIKI ARCHIVE", level: "ACTIVE" },
+          { name: "EDITORIAL ZINE", level: "ACTIVE" },
+          { name: "CONTENT CURATION", level: "ACTIVE" }
+        ],
+
+        // 오른쪽 노트북 번호 섹션 (1)~(5)
+        notebookSections: [
+          {
+            index: "(1)",
+            scriptTitle: "Strengths",
+            items: [
+              "텍스트의 행간을 읽고 맥락을 구조화하는 인문학적 문해력",
+              "작은 영감을 아카이브와 데이터로 연결하는 꾸준한 기록 습관",
+              "문학·음악·시각 에디토리얼을 아우르는 섬세한 감수성",
+              "ChatGPT 등 AI 도구를 리서치와 기획에 유연하게 접목하는 태도"
+            ]
+          },
+          {
+            index: "(2)",
+            scriptTitle: "Tools & AI",
+            items: [
+              "ChatGPT — 문헌 요약, 브레인스토밍 및 다국어 텍스트 탐색",
+              "MediaWiki / Markdown — 하이퍼텍스트 기반 지식 아카이브 구축",
+              "Notion & Spreadsheet — 인문·콘텐츠 데이터베이스 정리",
+              "Canva / Editorial Layout — Zine·카드뉴스 시각 자료 제작"
+            ]
+          },
+          {
+            index: "(3)",
+            scriptTitle: "Education",
+            items: [
+              "영어영문학 전공 (2025 — 현재)",
+              "인문학과문화산업 복수전공",
+              "디지털인문학 위키(DH) 기반 텍스트 큐레이션 및 아카이브 실습"
+            ]
+          },
+          {
+            index: "(4)",
+            scriptTitle: "Interests",
+            items: [
+              "현대 한국 소설과 산문 (영감을 주는 작가: 김화진 작가)",
+              "스토리텔링 기반 문화산업, 독립 출판 및 전시 기획",
+              "인디·어쿠스틱 음악 감상 및 교내 음악 동아리 활동",
+              "지역사회와 호흡하는 봉사 활동 및 문화 나눔 프로그램"
+            ]
+          },
+          {
+            index: "(5)",
+            scriptTitle: "Activities",
+            items: [
+              "디지털인문학 연구 위키 개인 아카이브 문서 작성 및 링크 구조화",
+              "교내 음악·봉사 동아리 참여 및 정기 활동 기록",
+              "영미 문학·문화 콘텐츠 비평 노트 및 독서 아카이브 축적"
+            ]
+          }
+        ],
+
+        // 연락 방법 (복사 기능 지원, href가 비어있으면 텍스트로만 표시됩니다)
+        contact: {
+          greeting: "Hi! My name is",
+          displayName: "Jang Hyo-ju",
+          closingNote: "문화 콘텐츠 협업이나 인문 아카이브 관련 대화는 언제든 환영합니다.",
+          footerStamp: "THANK YOU FOR VIEWING · HYOJU 2025",
+          items: [
+            {
+              label: "Email",
+              value: "hyoju.archive@example.com",
+              href: "mailto:hyoju.archive@example.com",
+              copyable: true
+            },
+            {
+              label: "LinkedIn",
+              value: "linkedin.com/in/hyoju-jang-placeholder",
+              href: "https://www.linkedin.com/",
+              copyable: true
+            },
+            {
+              label: "DH Wiki",
+              value: "dh.aks.ac.kr/~kimseoyun/wiki (참고 아카이브)",
+              href: "https://dh.aks.ac.kr/~kimseoyun/wiki/index.php/AI_%EC%9E%A5%ED%9A%A8%EC%A3%BC",
+              copyable: true
+            },
+            {
+              label: "Base",
+              value: "Seoul, South Korea",
+              href: "",
+              copyable: false
+            }
+          ]
+        }
+      },
+
+      // ====================================================================
+      // 프로젝트 목록 (원하는 만큼 객체를 추가/수정하세요)
+      // ====================================================================
+      projects: [
+        {
+          id: "proj-dh-wiki",
+          title: "디지털인문학 개인 위키 아카이브 구축",
+          category: "디지털 아카이브",
+          period: "2025.03 — 현재",
+          year: 2025,
+          role: "아카이브 설계 · 텍스트 큐레이션",
+          featured: true,
+          summary: "개인의 전공, 관심사, 영감의 원천(작가·음악·AI 도구)을 하이퍼텍스트 위키 문법으로 구조화하여 연결망 형태의 자기 서사 아카이브를 구축한 프로젝트입니다.",
+          overview: "디지털인문학 연구 환경에서 자신의 학문적 정체성과 문화적 취향을 단순 나열이 아닌 '연결 가능한 데이터 노드'로 정리했습니다. 텍스트 간의 관계성을 고려해 목차와 내부 링크 구조를 설계했습니다.",
+          insights: [
+            "단편적인 프로필 정보를 인문학·문화산업·AI 활용 맥락의 입체적 노드로 재구성",
+            "MediaWiki 마크업과 분류 체계를 익히며 지식 그래프의 기초 원리 이해",
+            "이후 개인 포트폴리오 웹페이지의 '데이터 탐색' 구조로 확장하는 초석 마련"
+          ],
+          tools: ["MediaWiki", "Hypertext Structure", "Markdown"],
+          keywords: ["디지털인문학", "아카이브", "자기서사", "위키"],
+          linkLabel: "참고 위키 페이지 열기",
+          linkUrl: "https://dh.aks.ac.kr/~kimseoyun/wiki/index.php/AI_%EC%9E%A5%ED%9A%A8%EC%A3%BC"
+        },
+        {
+          id: "proj-chatgpt-lit",
+          title: "ChatGPT 기반 영미문학·문화 콘텐츠 리서치 노트",
+          category: "에세이·비평",
+          period: "2025.04 — 2025.06",
+          year: 2025,
+          role: "리서처 · 프롬프트 설계 및 비평 작성",
+          featured: false,
+          summary: "영어영문학 텍스트의 시대적 배경과 상징 체계를 ChatGPT와 대화형으로 교차 검증하고, 이를 현대 문화 콘텐츠 기획 아이디어로 번역한 리서치 모음입니다.",
+          overview: "생성형 AI에게 1차 해석을 맡기기보다, 원문 발췌와 비판적 질문을 던져 다각도의 문헌 맥락을 빠르게 수집하는 보조 리서치 워크플로우를 실험했습니다.",
+          insights: [
+            "프롬프트 구조화를 통해 문학 작품의 핵심 모티프와 비교 문헌을 체계적으로 정리",
+            "인간의 비평적 시선과 AI의 정보 확장 속도를 결합한 에디토리얼 노트 포맷 확립"
+          ],
+          tools: ["ChatGPT", "English Literature", "Notion"],
+          keywords: ["영어영문학", "ChatGPT", "비평", "리서치"],
+          linkLabel: "",
+          linkUrl: ""
+        },
+        {
+          id: "proj-zine-editorial",
+          title: "문학과 음악의 결을 엮는 소규모 Zine 기획 (습작)",
+          category: "콘텐츠 기획",
+          period: "2025.05 — 진행 중",
+          year: 2025,
+          role: "에디터 · 레이아웃 및 큐레이션",
+          featured: false,
+          summary: "좋아하는 현대 소설의 문장(김화진 작가 등)과 계절별 플레이리스트를 한 권의 종이 질감 스크랩북 진(Zine) 컨셉으로 엮어낸 문화 콘텐츠 습작입니다.",
+          overview: "인문학과문화산업 복수전공의 시선에서, 텍스트가 음악·시각 디자인과 만났을 때 독자에게 전달되는 정서적 몰입감을 실험했습니다. 현재 포트폴리오의 비주얼 모티프로도 이어졌습니다.",
+          insights: [
+            "독자의 시선 흐름을 고려한 오프닝 편지글–노트북 스프레드 3단 구성 설계",
+            "문학적 감수성을 구체적인 콘텐츠 포맷(플레이리스트+에세이 카드)으로 제품화"
+          ],
+          tools: ["Editorial Planning", "Canva", "Zine Layout"],
+          keywords: ["문화산업", "김화진 작가", "에세이", "스토리텔링"],
+          linkLabel: "",
+          linkUrl: ""
+        },
+        {
+          id: "proj-club-archive",
+          title: "음악·봉사 동아리 활동 및 문화 나눔 기록집",
+          category: "커뮤니티·동아리",
+          period: "2025.03 — 현재",
+          year: 2025,
+          role: "동아리 참여 · 활동 기록 및 콘텐츠 정리",
+          featured: false,
+          summary: "음악 동아리 합주 준비와 지역사회 봉사 활동에서 나눈 교감의 순간들을 날짜·키워드별 필드 노트로 아카이빙한 커뮤니티 기록 프로젝트입니다.",
+          overview: "단순한 참여 기록을 넘어, 문화 예술이 공동체 안에서 어떻게 따뜻한 연결을 만들어내는지 관찰하고 에세이 형태의 아카이브로 남겼습니다.",
+          insights: [
+            "협업 과정에서 구성원의 이야기를 경청하고 문서로 기록하는 커뮤니케이션 역량 강화",
+            "지속 가능한 봉사·문화 프로그램을 위한 사전 기획 및 회고 템플릿 제작"
+          ],
+          tools: ["Field Notes", "Spreadsheet", "Community"],
+          keywords: ["음악", "봉사", "커뮤니티", "아카이브"],
+          linkLabel: "",
+          linkUrl: ""
+        }
+      ],
+
+      // ====================================================================
+      // 데이터 탐색용 인문·독서·활동 기록 항목 (프로젝트와 함께 통합 탐색됩니다)
+      // ====================================================================
+      archiveItems: [
+        {
+          id: "arc-2025-khj",
+          title: "김화진 작가 작품 세계와 섬세한 관계 서사 메모",
+          category: "관심·영감",
+          year: 2025,
+          period: "2025.04",
+          summary: "인물 간의 미세한 감정선과 여백을 다루는 김화진 작가의 문체를 읽고, 문화 콘텐츠 스토리텔링에 적용할 수 있는 서사 기법을 정리한 독서 기록입니다.",
+          details: "관계를 성급하게 규정하지 않고 머뭇거림과 온도를 그대로 포착하는 문장들이 깊은 인상을 남겼습니다. 향후 에세이 및 오디오북·전시 도록 기획 시 참고할 레퍼런스로 분류했습니다.",
+          keywords: ["김화진 작가", "스토리텔링", "에세이", "인문·비평"],
+          relatedProjectId: "proj-zine-editorial"
+        },
+        {
+          id: "arc-2025-eng-lit",
+          title: "영미 단편 소설의 시점과 번역 어조 비교 노트",
+          category: "인문·비평",
+          year: 2025,
+          period: "2025.03",
+          summary: "원문 영어 텍스트와 한국어 번역본 사이의 정서적 뉘앙스 차이를 비교하며, 문화 간 맥락 번역의 중요성을 탐구한 전공 학습 노트입니다.",
+          details: "영어영문학 강독 과정에서 화자의 거리감이 번역어 선택에 따라 어떻게 달라지는지 대조표를 작성했습니다. 문화산업 콘텐츠의 로컬라이제이션 관점과도 연결됩니다.",
+          keywords: ["영어영문학", "비평", "리서치", "스토리텔링"],
+          relatedProjectId: "proj-chatgpt-lit"
+        },
+        {
+          id: "arc-2025-ai-prompt",
+          title: "인문학도를 위한 ChatGPT 문헌·키워드 탐색 실험",
+          category: "디지털 아카이브",
+          year: 2025,
+          period: "2025.05",
+          summary: "단순 요약이 아니라 '비교 대조표 생성', '반론 질문 도출', '연관 키워드 추출'에 초점을 맞춘 ChatGPT 활용 프롬프트 기록입니다.",
+          details: "가장 자주 활용하는 AI 도구인 ChatGPT를 단순 검색기 대신 사고의 마중물로 쓰는 방법을 정리했습니다. 1차 출력물은 반드시 원전 및 학술 자료와 교차 검증하는 원칙을 세웠습니다.",
+          keywords: ["ChatGPT", "디지털인문학", "리서치", "아카이브"],
+          relatedProjectId: "proj-chatgpt-lit"
+        },
+        {
+          id: "arc-2025-culture-ind",
+          title: "독립 서점과 Zine 문화의 아날로그 경험 가치 분석",
+          category: "문화·콘텐츠",
+          year: 2025,
+          period: "2025.05",
+          summary: "디지털 시대에 종이 질감, 손글씨, 스크랩북 감성이 왜 여전히 독자들에게 매력적인 콘텐츠 경험으로 소비되는지 분석한 문화산업 케이스 스터디입니다.",
+          details: "소유하고 만질 수 있는 물리적 감각(Tactility)이 웹 포트폴리오나 브랜드 뉴스레터의 UX로 번역될 때 발생하는 희소성과 애착에 대해 기록했습니다.",
+          keywords: ["문화산업", "아카이브", "자기서사", "스토리텔링"],
+          relatedProjectId: "proj-zine-editorial"
+        },
+        {
+          id: "arc-2025-music-vol",
+          title: "음악 합주와 봉사 현장에서 발견한 '함께 듣기'의 힘",
+          category: "활동·봉사",
+          year: 2025,
+          period: "2025.04",
+          summary: "동아리 합주에서 서로의 박자를 맞추던 경험과 봉사 현장의 소통을 연결해 작성한 성찰 에세이입니다.",
+          details: "콘텐츠 기획 역시 창작자의 목소리만 내세우는 것이 아니라 수용자의 호흡에 귀 기울이는 '합주'와 같다는 깨달음을 기록으로 남겼습니다.",
+          keywords: ["음악", "봉사", "커뮤니티", "에세이"],
+          relatedProjectId: "proj-club-archive"
+        },
+        {
+          id: "arc-2024-reading-log",
+          title: "입학 전 인문·예술 에세이 12선 인덱스 정리",
+          category: "관심·영감",
+          year: 2024,
+          period: "2024.11",
+          summary: "대학 진학 전후로 읽은 문학·예술·음악 관련 에세이들을 주제어와 인상 깊은 문장 중심으로 묶어 둔 초기 독서 데이터베이스입니다.",
+          details: "이때부터 책 속 문장을 키워드 태그로 분류해 모아두는 습관이 시작되었으며, 2025년 디지털인문학 위키 및 포트폴리오 아카이브의 기반 자료가 되었습니다.",
+          keywords: ["에세이", "음악", "아카이브", "비평"],
+          relatedProjectId: "proj-dh-wiki"
+        }
+      ]
+    };
+
+    // ========================================================================
+    // 유틸리티 & 안전한 렌더링 함수
+    // ========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function createEditorialPortraitSvg(variant) {
+      // 사진 URL이 비어있거나 로드 실패 시 보여주는 빈티지 인디고 모노크롬 에디토리얼 일러스트
+      const bg = variant === "id" ? "#dde4f1" : "#cfd9ec";
+      const coat = variant === "id" ? "#304878" : "#273f6e";
+      return `
+        <svg viewBox="0 0 300 400" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-label="에디토리얼 인물 실루엣 일러스트">
+          <defs>
+            <linearGradient id="bg-${variant}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg}" />
+              <stop offset="100%" stop-color="#b8c6e0" />
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#bg-${variant})" />
+          <g opacity="0.16" stroke="#1e2d4f" stroke-width="1">
+            <line x1="0" y1="50" x2="300" y2="50" />
+            <line x1="0" y1="150" x2="300" y2="150" />
+            <line x1="0" y1="250" x2="300" y2="250" />
+            <line x1="0" y1="350" x2="300" y2="350" />
+          </g>
+          <!-- 은은한 문구와 프레임 감성 -->
+          <circle cx="150" cy="148" r="76" fill="none" stroke="rgba(46,74,130,0.28)" stroke-width="1.2" stroke-dasharray="4 4" />
+          <!-- 인물 실루엣 -->
+          <path d="M92,165 C92,102 208,102 208,165 L214,240 C198,252 102,252 86,240 Z" fill="#233252" />
+          <ellipse cx="150" cy="156" rx="42" ry="52" fill="#f2efe9" />
+          <path d="M108,144 C118,106 184,106 192,144 C178,128 158,124 148,136 C135,124 118,128 108,144 Z" fill="#233252" />
+          <path d="M72,395 C76,288 108,248 150,248 C192,248 224,288 228,395 Z" fill="${coat}" />
+          <path d="M132,248 L150,284 L168,248" fill="#f7f4ee" />
+          <text x="150" y="372" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="14" fill="rgba(247,244,238,0.88)">
+            Jang Hyo-ju · Archive
+          </text>
+        </svg>
+      `;
+    }
+
+    function renderPhotoOrFallback(container, url, altText, variant) {
+      if (!url || !url.trim()) {
+        container.innerHTML = createEditorialPortraitSvg(variant);
+        return;
+      }
+      const img = document.createElement("img");
+      img.src = url.trim();
+      img.alt = altText;
+      img.referrerPolicy = "no-referrer";
+      img.onerror = function () {
+        container.innerHTML = createEditorialPortraitSvg(variant);
+      };
+      container.innerHTML = "";
+      container.appendChild(img);
+    }
+
+    // ========================================================================
+    // 통합 데이터 정규화 (프로젝트 + 아카이브 기록)
+    // ========================================================================
+    function getUnifiedRecords() {
+      const projectRecords = PORTFOLIO_DATA.projects.map(p => ({
+        id: p.id,
+        sourceType: "프로젝트",
+        title: p.title,
+        category: p.category,
+        year: p.year,
+        period: p.period,
+        roleOrContext: p.role,
+        summary: p.summary,
+        bodyText: p.overview,
+        bullets: p.insights || [],
+        tools: p.tools || [],
+        keywords: p.keywords || [],
+        linkLabel: p.linkLabel || "",
+        linkUrl: p.linkUrl || ""
+      }));
+
+      const archiveRecords = PORTFOLIO_DATA.archiveItems.map(a => ({
+        id: a.id,
+        sourceType: "인문 기록",
+        title: a.title,
+        category: a.category,
+        year: a.year,
+        period: a.period,
+        roleOrContext: a.relatedProjectId ? "연계 프로젝트 기록" : "독서 · 관찰 노트",
+        summary: a.summary,
+        bodyText: a.details,
+        bullets: [],
+        tools: [],
+        keywords: a.keywords || [],
+        linkLabel: "",
+        linkUrl: ""
+      }));
+
+      return [...projectRecords, ...archiveRecords];
+    }
+
+    // ========================================================================
+    // 앱 상태
+    // ========================================================================
+    const state = {
+      activeTab: "about",
+      projectCategory: "전체",
+      projectSearch: "",
+      exploreCategory: "전체",
+      exploreYear: "전체",
+      exploreKeyword: "",
+      exploreSearch: "",
+      exploreSort: "year-desc",
+      explorerMode: "graph"
+    };
+
+    // ========================================================================
+    // [1] 자기소개 화면 렌더링
+    // ========================================================================
+    function renderAboutView() {
+      const { meta, profile } = PORTFOLIO_DATA;
+      document.title = meta.siteTitle;
+      document.getElementById("homeButton").textContent = meta.homeBrand;
+      document.getElementById("envBadge").textContent = meta.envelopeBadge;
+      document.getElementById("envTitle").textContent = meta.envelopeTitle;
+      document.getElementById("envYear").textContent = meta.envelopeYear;
+      document.getElementById("envLeftMarker").textContent = meta.envelopeLeftMarker;
+      document.getElementById("envSubtitle").textContent = meta.envelopeSubtitle;
+      document.getElementById("envFooterLeft").textContent = meta.envelopeFooterLeft;
+      document.getElementById("envFooterRight").textContent = meta.envelopeFooterRight;
+      document.getElementById("footerCopyright").textContent = meta.copyright;
+
+      const linkedinItem = profile.contact.items.find(i => i.label.toLowerCase() === "linkedin");
+      if (linkedinItem && linkedinItem.href) {
+        document.getElementById("footerLinkedinLink").href = linkedinItem.href;
+      }
+
+      document.getElementById("aboutKicker").textContent = profile.kicker;
+      document.getElementById("aboutParagraphs").innerHTML = profile.introParagraphs
+        .map(p => `<p>${escapeHtml(p)}</p>`)
+        .join("");
+      document.getElementById("aboutSignoff").textContent = profile.signOff;
+
+      renderPhotoOrFallback(
+        document.getElementById("polaroidMediaBox"),
+        profile.polaroidPhotoUrl,
+        `${profile.nameKo} 폴라로이드 이미지`,
+        "polaroid"
+      );
+      document.getElementById("polaroidCaption").textContent = profile.polaroidCaption;
+
+      renderPhotoOrFallback(
+        document.getElementById("idPhotoBox"),
+        profile.idPhotoUrl,
+        `${profile.nameKo} 프로필 사진`,
+        "id"
+      );
+
+      // 영수증 명세서
+      const receiptEl = document.getElementById("receiptSlip");
+      receiptEl.innerHTML = `
+        <div class="receipt-brand">${escapeHtml(profile.nameEn.toUpperCase())}</div>
+        <div class="receipt-handle">${escapeHtml(profile.handle)}</div>
+        ${profile.receiptMeta.map(m => `
+          <div class="receipt-row">
+            <span>${escapeHtml(m.label)}</span>
+            <span>${escapeHtml(m.value)}</span>
+          </div>
+        `).join("")}
+        <hr class="receipt-divider" />
+        <ul class="receipt-list">
+          ${profile.receiptFocus.map(f => `<li>· ${escapeHtml(f)}</li>`).join("")}
+        </ul>
+        <hr class="receipt-divider" />
+        ${profile.receiptTools.map(t => `
+          <div class="receipt-row">
+            <span>${escapeHtml(t.name)}</span>
+            <span>${escapeHtml(t.level)}</span>
+          </div>
+        `).join("")}
+      `;
+
+      // 연락 방법 우표 명함 카드
+      document.getElementById("contactGreeting").textContent = profile.contact.greeting;
+      document.getElementById("contact-card-heading").textContent = profile.contact.displayName;
+      document.getElementById("contactClosingNote").textContent = profile.contact.closingNote;
+      document.getElementById("notebookStamp").textContent = profile.contact.footerStamp;
+
+      const contactListEl = document.getElementById("contactList");
+      contactListEl.innerHTML = profile.contact.items.map((item, idx) => {
+        const valueHtml = item.href
+          ? `<a class="contact-link" href="${escapeHtml(item.href)}" ${item.href.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(item.value)}</a>`
+          : `<span class="contact-link">${escapeHtml(item.value)}</span>`;
+        const copyBtn = item.copyable
+          ? `<button type="button" class="copy-btn" data-copy-value="${escapeHtml(item.value)}" data-copy-idx="${idx}" aria-label="${escapeHtml(item.label)} 복사">복사</button>`
+          : "";
+        return `
+          <li class="contact-item">
+            <span class="contact-label">${escapeHtml(item.label)}</span>
+            <div class="contact-value-wrap">
+              ${valueHtml}
+              ${copyBtn}
+            </div>
+          </li>
+        `;
+      }).join("");
+
+      // 복사 버튼 이벤트
+      contactListEl.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-copy-value") || "";
+          copyToClipboard(val, btn);
+        });
+      });
+
+      // 노트북 오른쪽 페이지 (1)~(5)
+      document.getElementById("notebookSections").innerHTML = profile.notebookSections.map(sec => `
+        <div class="nb-section">
+          <h3 class="nb-heading">
+            <span class="nb-script">${escapeHtml(sec.scriptTitle)}</span>
+            <span class="nb-index">${escapeHtml(sec.index)}</span>
+          </h3>
+          <ul class="nb-list">
+            ${sec.items.map(it => `<li>${escapeHtml(it)}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    function copyToClipboard(text, buttonEl) {
+      const done = () => {
+        const prev = buttonEl.textContent;
+        buttonEl.textContent = "복사됨 ✓";
+        buttonEl.classList.add("is-copied");
+        setTimeout(() => {
+          buttonEl.textContent = prev;
+          buttonEl.classList.remove("is-copied");
+        }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        onSuccess();
+      } catch (_) {
+        // 무시
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ========================================================================
+    // [2] 프로젝트 화면 렌더링
+    // ========================================================================
+    function renderProjectsView() {
+      const projects = PORTFOLIO_DATA.projects;
+      const categories = ["전체", ...Array.from(new Set(projects.map(p => p.category)))];
+
+      const tabsEl = document.getElementById("projectFilterTabs");
+      tabsEl.innerHTML = categories.map(cat => `
+        <button
+          type="button"
+          class="filter-tab ${state.projectCategory === cat ? "is-active" : ""}"
+          data-proj-cat="${escapeHtml(cat)}"
+          role="tab"
+          aria-selected="${state.projectCategory === cat}"
+        >${escapeHtml(cat)}</button>
+      `).join("");
+
+      tabsEl.querySelectorAll(".filter-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.projectCategory = btn.getAttribute("data-proj-cat");
+          renderProjectsView();
+        });
+      });
+
+      const q = state.projectSearch.trim().toLowerCase();
+      const filtered = projects.filter(p => {
+        const matchCat = state.projectCategory === "전체" || p.category === state.projectCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const hay = [p.title, p.category, p.role, p.summary, p.overview, ...(p.keywords || []), ...(p.tools || [])]
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById("projectCountLabel").textContent =
+        `총 ${projects.length}건 중 ${filtered.length}건 표시`;
+
+      const gridEl = document.getElementById("projectsGrid");
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <p style="margin: 0 0 0.85rem;">조건에 맞는 프로젝트가 없습니다.</p>
+            <button type="button" class="btn-outline" id="resetProjectFilterBtn">필터 초기화</button>
+          </div>
+        `;
+        document.getElementById("resetProjectFilterBtn").addEventListener("click", () => {
+          state.projectCategory = "전체";
+          state.projectSearch = "";
+          document.getElementById("projectSearchInput").value = "";
+          renderProjectsView();
+        });
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(p => {
+        const keywordsText = (p.keywords || []).map(k => `#${k}`).join(" · ");
+        return `
+          <button
+            type="button"
+            class="project-card ${p.featured && state.projectCategory === "전체" && !q ? "is-featured" : ""}"
+            data-open-id="${escapeHtml(p.id)}"
+          >
+            ${p.featured ? '<span class="masking-tape" aria-hidden="true"></span>' : ""}
+            <div>
+              <div class="card-meta-line tabular-nums">
+                <span>${escapeHtml(p.period)}</span>
+                <span aria-hidden="true">·</span>
+                <span>${escapeHtml(p.category)}</span>
+              </div>
+              <h3 class="card-title">${escapeHtml(p.title)}</h3>
+              <p class="card-summary">${escapeHtml(p.summary)}</p>
+            </div>
+            <div>
+              <div class="card-keywords" style="margin-bottom: 0.75rem;">${escapeHtml(keywordsText)}</div>
+              <div class="card-footer">
+                <span class="card-role">${escapeHtml(p.role)}</span>
+                <span class="card-cta">상세 보기 →</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll("[data-open-id]").forEach(card => {
+        card.addEventListener("click", () => {
+          const id = card.getAttribute("data-open-id");
+          openDetailModal(id);
+        });
+      });
+    }
+
+    // ========================================================================
+    // [3] 데이터 탐색 화면 렌더링 (키워드 관계도 + 타임라인 + 인덱스)
+    // ========================================================================
+    function renderExploreView() {
+      const allRecords = getUnifiedRecords();
+      const categories = ["전체", ...Array.from(new Set(allRecords.map(r => r.category)))];
+      const years = Array.from(new Set(allRecords.map(r => r.year))).sort((a, b) => b - a);
+
+      // 모든 고유 키워드 집계
+      const allKeywordSet = new Set();
+      allRecords.forEach(r => r.keywords.forEach(k => allKeywordSet.add(k)));
+
+      // 상단 지표 스트립
+      const minYear = years.length ? Math.min(...years) : 2025;
+      const maxYear = years.length ? Math.max(...years) : 2025;
+      const yearSpanText = minYear === maxYear ? `${maxYear}` : `${minYear}—${maxYear}`;
+
+      document.getElementById("exploreMetrics").innerHTML = `
+        <div class="metric-cell">
+          <span class="metric-label">전체 기록 항목</span>
+          <strong class="metric-value tabular-nums">${allRecords.length}</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">프로젝트 수</span>
+          <strong class="metric-value tabular-nums">${PORTFOLIO_DATA.projects.length}</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">연결 키워드</span>
+          <strong class="metric-value tabular-nums">${allKeywordSet.size}</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">기록 연도</span>
+          <strong class="metric-value tabular-nums">${escapeHtml(yearSpanText)}</strong>
+        </div>
+      `;
+
+      // 분류 탭
+      const catTabsEl = document.getElementById("exploreCategoryTabs");
+      catTabsEl.innerHTML = categories.map(cat => `
+        <button
+          type="button"
+          class="filter-tab ${state.exploreCategory === cat ? "is-active" : ""}"
+          data-exp-cat="${escapeHtml(cat)}"
+          role="tab"
+          aria-selected="${state.exploreCategory === cat}"
+        >${escapeHtml(cat)}</button>
+      `).join("");
+
+      catTabsEl.querySelectorAll(".filter-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.exploreCategory = btn.getAttribute("data-exp-cat");
+          renderExploreView();
+        });
+      });
+
+      // 연도 셀렉트
+      const yearSelect = document.getElementById("exploreYearSelect");
+      yearSelect.innerHTML = [
+        `<option value="전체">전체 연도</option>`,
+        ...years.map(y => `<option value="${y}">${y}년</option>`)
+      ].join("");
+      yearSelect.value = state.exploreYear;
+
+      // 필터링 적용
+      const q = state.exploreSearch.trim().toLowerCase();
+      let filtered = allRecords.filter(r => {
+        if (state.exploreCategory !== "전체" && r.category !== state.exploreCategory) return false;
+        if (state.exploreYear !== "전체" && String(r.year) !== String(state.exploreYear)) return false;
+        if (state.exploreKeyword && !r.keywords.includes(state.exploreKeyword)) return false;
+        if (q) {
+          const hay = [r.title, r.category, r.summary, r.bodyText, ...r.keywords, r.sourceType]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // 정렬
+      filtered = [...filtered].sort((a, b) => {
+        if (state.exploreSort === "title-asc") {
+          return a.title.localeCompare(b.title, "ko");
+        }
+        if (state.exploreSort === "keywords-desc") {
+          return b.keywords.length - a.keywords.length || b.year - a.year;
+        }
+        return b.year - a.year || b.period.localeCompare(a.period, "ko");
+      });
+
+      // 활성 필터 배너
+      const bannerEl = document.getElementById("activeKeywordBanner");
+      const hasCustomFilter =
+        state.exploreCategory !== "전체" ||
+        state.exploreYear !== "전체" ||
+        state.exploreKeyword !== "" ||
+        q !== "";
+
+      if (hasCustomFilter) {
+        const parts = [];
+        if (state.exploreKeyword) parts.push(`키워드: #${state.exploreKeyword}`);
+        if (state.exploreCategory !== "전체") parts.push(`분류: ${state.exploreCategory}`);
+        if (state.exploreYear !== "전체") parts.push(`연도: ${state.exploreYear}년`);
+        if (q) parts.push(`검색어: "${state.exploreSearch}"`);
+        document.getElementById("activeKeywordText").textContent = `적용된 조건 — ${parts.join(" · ")}`;
+        bannerEl.classList.add("is-visible");
+      } else {
+        bannerEl.classList.remove("is-visible");
+      }
+
+      // 탐색 스테이지 (관계도 vs 타임라인)
+      const graphEl = document.getElementById("explorerGraphView");
+      const timelineEl = document.getElementById("explorerTimelineView");
+      const hintEl = document.getElementById("explorerStageHint");
+
+      if (state.explorerMode === "graph") {
+        graphEl.style.display = "block";
+        timelineEl.style.display = "none";
+        hintEl.textContent = state.exploreKeyword
+          ? `#${state.exploreKeyword} 선택됨 — 다시 클릭하면 해제됩니다`
+          : "키워드 노드를 클릭해 연관 기록을 필터링하세요";
+        renderKeywordConstellation(allRecords, graphEl);
+      } else {
+        graphEl.style.display = "none";
+        timelineEl.style.display = "flex";
+        hintEl.textContent = "시간순으로 쌓인 작업과 기록을 따라가 보세요";
+        renderExplorerTimeline(filtered, timelineEl);
+      }
+
+      // 하단 결과 인덱스 목록
+      document.getElementById("exploreResultCount").textContent =
+        `탐색 결과 ${filtered.length}건`;
+
+      const listEl = document.getElementById("exploreArchiveList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <p style="margin: 0 0 0.85rem;">선택한 조건에 해당하는 기록이 없습니다.</p>
+            <button type="button" class="btn-outline" id="emptyResetExploreBtn">모든 필터 초기화</button>
+          </div>
+        `;
+        document.getElementById("emptyResetExploreBtn").addEventListener("click", resetExploreFilters);
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => `
+        <button type="button" class="archive-row" data-open-id="${escapeHtml(r.id)}">
+          <div>
+            <div class="card-meta-line tabular-nums">
+              <span>${escapeHtml(r.sourceType)}</span>
+              <span aria-hidden="true">·</span>
+              <span>${escapeHtml(r.period)}</span>
+              <span aria-hidden="true">·</span>
+              <span>${escapeHtml(r.category)}</span>
+            </div>
+            <h3 class="archive-row-title">${escapeHtml(r.title)}</h3>
+            <p class="archive-row-summary">${escapeHtml(r.summary)}</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-keywords">${escapeHtml(r.keywords.map(k => `#${k}`).join(" · "))}</span>
+            <span class="card-cta">보기 →</span>
+          </div>
+        </button>
+      `).join("");
+
+      listEl.querySelectorAll("[data-open-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openDetailModal(btn.getAttribute("data-open-id"));
+        });
+      });
+    }
+
+    // 키워드 동시출현 SVG 관계도 (순수 SVG, 외부 라이브러리 불필요)
+    function renderKeywordConstellation(allRecords, container) {
+      const freq = new Map();
+      const edges = new Map();
+
+      allRecords.forEach(r => {
+        const kws = Array.from(new Set(r.keywords));
+        kws.forEach(k => freq.set(k, (freq.get(k) || 0) + 1));
+        for (let i = 0; i < kws.length; i++) {
+          for (let j = i + 1; j < kws.length; j++) {
+            const pair = [kws[i], kws[j]].sort().join("||");
+            edges.set(pair, (edges.get(pair) || 0) + 1);
+          }
+        }
+      });
+
+      const nodes = Array.from(freq.entries())
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"))
+        .slice(0, 12);
+
+      if (nodes.length === 0) {
+        container.innerHTML = `<p class="stage-hint">표시할 키워드가 없습니다.</p>`;
+        return;
+      }
+
+      const width = 920;
+      const height = 340;
+      const cx = width / 2;
+      const cy = height / 2;
+
+      // 중심 허브 + 타원형 궤도 배치로 텍스트 겹침 최소화
+      const positioned = nodes.map(([name, count], idx) => {
+        if (idx === 0) {
+          return { name, count, x: cx, y: cy };
+        }
+        const ringIndex = idx - 1;
+        const totalOuter = nodes.length - 1;
+        const angle = (ringIndex / totalOuter) * Math.PI * 2 - Math.PI / 2;
+        const rx = ringIndex % 2 === 0 ? 310 : 210;
+        const ry = ringIndex % 2 === 0 ? 122 : 84;
+        return {
+          name,
+          count,
+          x: Math.round(cx + Math.cos(angle) * rx),
+          y: Math.round(cy + Math.sin(angle) * ry)
+        };
+      });
+
+      const posMap = new Map(positioned.map(n => [n.name, n]));
+      const activeKw = state.exploreKeyword;
+
+      // 이웃 노드 계산
+      const activeNeighbors = new Set();
+      if (activeKw) activeNeighbors.add(activeKw);
+
+      const edgeSvgParts = [];
+      edges.forEach((weight, key) => {
+        const [aName, bName] = key.split("||");
+        const a = posMap.get(aName);
+        const b = posMap.get(bName);
+        if (!a || !b) return;
+        const connectedToActive = activeKw && (aName === activeKw || bName === activeKw);
+        if (connectedToActive) {
+          activeNeighbors.add(aName);
+          activeNeighbors.add(bName);
+        }
+        const stroke = connectedToActive ? "#2e4a82" : "rgba(29,32,40,0.16)";
+        const strokeWidth = connectedToActive ? 2.2 : Math.min(1 + weight * 0.4, 2);
+        const opacity = activeKw ? (connectedToActive ? 0.92 : 0.16) : 0.65;
+        edgeSvgParts.push(
+          `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}" stroke-width="${strokeWidth}" opacity="${opacity}" />`
+        );
+      });
+
+      const nodeSvgParts = positioned.map(n => {
+        const radius = 16 + Math.min(n.count * 3.5, 14);
+        const isSelected = activeKw === n.name;
+        const isDimmed = activeKw && !activeNeighbors.has(n.name);
+        const fill = isSelected ? "#2e4a82" : (activeNeighbors.has(n.name) && activeKw ? "#edf2fa" : "#f7f4ee");
+        const stroke = isSelected ? "#213764" : "#2e4a82";
+        const textColor = isSelected ? "#ffffff" : "#1d2028";
+        const opacity = isDimmed ? 0.32 : 1;
+
+        return `
+          <g class="graph-node" tabindex="0" role="button"
+             aria-label="키워드 ${escapeHtml(n.name)} (${n.count}건)"
+             aria-pressed="${isSelected}"
+             data-kw="${escapeHtml(n.name)}"
+             style="opacity: ${opacity};">
+            <circle cx="${n.x}" cy="${n.y}" r="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="${isSelected ? 2.5 : 1.4}" />
+            <text x="${n.x}" y="${n.y - 1}" text-anchor="middle" dominant-baseline="central"
+                  font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="600" fill="${textColor}">
+              ${escapeHtml(n.name)}
+            </text>
+            <text x="${n.x}" y="${n.y + radius + 13}" text-anchor="middle"
+                  font-family="IBM Plex Mono, monospace" font-size="10" fill="#4f5666">
+              ${n.count}건
+            </text>
+          </g>
+        `;
+      });
+
+      container.innerHTML = `
+        <svg class="constellation-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="포트폴리오 키워드 관계도">
+          ${edgeSvgParts.join("")}
+          ${nodeSvgParts.join("")}
+        </svg>
+      `;
+
+      container.querySelectorAll(".graph-node").forEach(nodeEl => {
+        const toggleNode = () => {
+          const kw = nodeEl.getAttribute("data-kw");
+          state.exploreKeyword = state.exploreKeyword === kw ? "" : kw;
+          renderExploreView();
+        };
+        nodeEl.addEventListener("click", toggleNode);
+        nodeEl.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleNode();
+          }
+        });
+      });
+    }
+
+    function renderExplorerTimeline(records, container) {
+      if (records.length === 0) {
+        container.innerHTML = `<p class="stage-hint">표시할 타임라인 기록이 없습니다.</p>`;
+        return;
+      }
+
+      const byYear = new Map();
+      records.forEach(r => {
+        if (!byYear.has(r.year)) byYear.set(r.year, []);
+        byYear.get(r.year).push(r);
+      });
+
+      const years = Array.from(byYear.keys()).sort((a, b) => b - a);
+      container.innerHTML = years.map(y => `
+        <div class="timeline-year-group">
+          <div class="timeline-year-label tabular-nums">${y}</div>
+          <div class="timeline-entries">
+            ${byYear.get(y).map(item => `
+              <button type="button" class="timeline-entry-btn" data-open-id="${escapeHtml(item.id)}">
+                <div>
+                  <div class="card-meta-line tabular-nums">
+                    <span>${escapeHtml(item.period)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>${escapeHtml(item.sourceType)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>${escapeHtml(item.category)}</span>
+                  </div>
+                  <div style="font-weight: 600; margin-top: 0.2rem; color: var(--ink);">${escapeHtml(item.title)}</div>
+                </div>
+                <span class="card-cta">열기 →</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-open-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openDetailModal(btn.getAttribute("data-open-id"));
+        });
+      });
+    }
+
+    function resetExploreFilters() {
+      state.exploreCategory = "전체";
+      state.exploreYear = "전체";
+      state.exploreKeyword = "";
+      state.exploreSearch = "";
+      document.getElementById("exploreSearchInput").value = "";
+      renderExploreView();
+    }
+
+    // ========================================================================
+    // 상세 보기 모달
+    // ========================================================================
+    function openDetailModal(recordId) {
+      const record = getUnifiedRecords().find(r => r.id === recordId);
+      if (!record) return;
+
+      const bodyEl = document.getElementById("modalBody");
+      bodyEl.innerHTML = `
+        <div class="card-meta-line tabular-nums">
+          <span>${escapeHtml(record.sourceType)}</span>
+          <span aria-hidden="true">·</span>
+          <span>${escapeHtml(record.period)}</span>
+          <span aria-hidden="true">·</span>
+          <span>${escapeHtml(record.category)}</span>
+        </div>
+        <h3 id="modalTitle" class="modal-title">${escapeHtml(record.title)}</h3>
+        <div style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 0.75rem;">
+          역할/맥락: <strong style="color: var(--ink);">${escapeHtml(record.roleOrContext)}</strong>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-label">개요 및 기록 맥락</div>
+          <p style="margin: 0; line-height: 1.75;">${escapeHtml(record.bodyText || record.summary)}</p>
+        </div>
+
+        ${record.bullets.length ? `
+          <div class="modal-section">
+            <div class="modal-section-label">주요 인사이트 및 결과물</div>
+            <ul class="modal-bullets">
+              ${record.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+
+        ${record.tools.length ? `
+          <div class="modal-section">
+            <div class="modal-section-label">활용 도구 및 방법</div>
+            <div style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--ink);">
+              ${escapeHtml(record.tools.join(" · "))}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="modal-section">
+          <div class="modal-section-label">연결 키워드 (클릭하면 데이터 탐색에서 모아보기)</div>
+          <div class="modal-keyword-row">
+            ${record.keywords.map(k => `
+              <button type="button" class="keyword-jump-btn" data-jump-kw="${escapeHtml(k)}">#${escapeHtml(k)}</button>
+            `).join("")}
+          </div>
+        </div>
+
+        ${record.linkUrl ? `
+          <div class="modal-section" style="display: flex; justify-content: flex-end;">
+            <a href="${escapeHtml(record.linkUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline">
+              ${escapeHtml(record.linkLabel || "관련 링크 열기")} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        ` : ""}
+      `;
+
+      bodyEl.querySelectorAll("[data-jump-kw]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const kw = btn.getAttribute("data-jump-kw");
+          closeDetailModal();
+          state.exploreKeyword = kw;
+          state.exploreCategory = "전체";
+          state.exploreYear = "전체";
+          switchTab("explore");
+        });
+      });
+
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("modalCloseBtn").focus();
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    // ========================================================================
+    // 내비게이션 & 초기화
+    // ========================================================================
+    function switchTab(tabName, scrollToTop = true) {
+      const valid = ["about", "projects", "explore"];
+      const next = valid.includes(tabName) ? tabName : "about";
+      state.activeTab = next;
+
+      document.querySelectorAll(".view-panel").forEach(panel => {
+        panel.classList.toggle("is-active", panel.id === `view-${next}`);
+      });
+
+      document.querySelectorAll(".nav-link[data-tab]").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-tab") === next;
+        if (isCurrent) {
+          btn.setAttribute("aria-current", "page");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+      });
+
+      if (next === "projects") renderProjectsView();
+      if (next === "explore") renderExploreView();
+
+      if (window.location.hash !== `#${next}`) {
+        history.replaceState(null, "", `#${next}`);
+      }
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function initApp() {
+      renderAboutView();
+      renderProjectsView();
+      renderExploreView();
+
+      // 상단 홈 버튼 -> 첫 화면(자기소개)
+      document.getElementById("homeButton").addEventListener("click", () => {
+        switchTab("about");
+      });
+
+      // 상단 내비게이션 3개 메뉴
+      document.querySelectorAll(".nav-link[data-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      // 페이지 내 점프 버튼들
+      document.querySelectorAll("[data-jump-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.getAttribute("data-jump-tab"));
+        });
+      });
+
+      // 연락처 바로 스크롤 버튼
+      document.getElementById("scrollToContactBtn").addEventListener("click", () => {
+        const el = document.getElementById("contact-card-section");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      // 프로젝트 검색
+      document.getElementById("projectSearchInput").addEventListener("input", e => {
+        state.projectSearch = e.target.value;
+        renderProjectsView();
+      });
+
+      // 데이터 탐색 컨트롤
+      document.getElementById("exploreSearchInput").addEventListener("input", e => {
+        state.exploreSearch = e.target.value;
+        renderExploreView();
+      });
+
+      document.getElementById("exploreYearSelect").addEventListener("change", e => {
+        state.exploreYear = e.target.value;
+        renderExploreView();
+      });
+
+      document.getElementById("exploreSortSelect").addEventListener("change", e => {
+        state.exploreSort = e.target.value;
+        renderExploreView();
+      });
+
+      document.getElementById("clearExploreFiltersBtn").addEventListener("click", resetExploreFilters);
+
+      document.querySelectorAll("[data-explorer-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.explorerMode = btn.getAttribute("data-explorer-mode");
+          document.querySelectorAll("[data-explorer-mode]").forEach(b => {
+            b.classList.toggle("is-active", b === btn);
+          });
+          renderExploreView();
+        });
+      });
+
+      // 모달 닫기 이벤트
+      document.getElementById("modalCloseBtn").addEventListener("click", closeDetailModal);
+      document.getElementById("detailModal").addEventListener("click", e => {
+        if (e.target.id === "detailModal") closeDetailModal();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeDetailModal();
+      });
+
+      // 초기 해시 지원 (기본값은 무조건 자기소개)
+      const initialHash = window.location.hash.replace("#", "");
+      if (["projects", "explore"].includes(initialHash)) {
+        switchTab(initialHash, false);
+      } else {
+        switchTab("about", false);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
